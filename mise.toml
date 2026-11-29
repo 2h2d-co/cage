@@ -16,7 +16,7 @@ age-plugin-yubikey = "0.5.1"
 jactionlint = "2.6.0"
 zizmor = "1.32.0"
 golangci-lint = "2.15.0"
-goreleaser = "2.20.2"
+goreleaser = "2.20.3"
 
 [shell_alias]
 "cage:local" = "go run ."
