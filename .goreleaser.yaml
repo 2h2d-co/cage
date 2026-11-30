@@ -8,6 +8,7 @@ builds:
     binary: cage
     env:
       - CGO_ENABLED=1
+      - MACOSX_DEPLOYMENT_TARGET=13.0
       - GOFLAGS=-mod=readonly
     flags:
       - -buildvcs=false

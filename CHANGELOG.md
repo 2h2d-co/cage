@@ -6,6 +6,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) st
 
 ## [Unreleased]
 
+### Fixed
+
+- Release binaries declare macOS 13 Ventura as their minimum version. The CGO build used to take the
+  build machine's version, so the 0.0.12 and 0.0.13 binaries declared macOS 15 Sequoia.
+
 ## [0.0.13] - 2026-11-30
 
 ### Security

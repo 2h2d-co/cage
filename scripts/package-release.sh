@@ -47,7 +47,8 @@ mkdir -p \
 	"$stage/examples" \
 	"$stage/internal/cage/launchd"
 
-CGO_ENABLED=1 GOFLAGS=-mod=readonly "$go_bin" build \
+# CGO links through clang, which otherwise declares the build machine's macOS version as the minimum.
+CGO_ENABLED=1 MACOSX_DEPLOYMENT_TARGET=13.0 GOFLAGS=-mod=readonly "$go_bin" build \
 	-buildvcs=false \
 	-trimpath \
 	-ldflags="-s -w -X main.version=$version" \

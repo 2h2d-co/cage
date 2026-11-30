@@ -67,4 +67,14 @@ if [[ $actual_archive_files != "$expected_archive_files" ]]; then
 	exit 1
 fi
 
+tar -xzf "$release_dir/$archive" -C "$tmpdir" cage
+minimum_macos=$(otool -l "$tmpdir/cage" | awk '
+	$1 == "cmd" { build_version = $2 == "LC_BUILD_VERSION" }
+	build_version && $1 == "minos" { print $2; exit }
+')
+if [[ $minimum_macos != 13.0 ]]; then
+	echo "cage must declare macOS 13.0 as its minimum version, not ${minimum_macos:-none}" >&2
+	exit 1
+fi
+
 shasum -a 256 "$release_dir/release-manifest.sha256" | awk '{print $1}'

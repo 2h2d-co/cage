@@ -29,7 +29,7 @@ Unsupported: TUI and hierarchical config.
 
 ## Requirements
 
-- macOS
+- macOS 13 Ventura or later
 - Go 1.27+
 - `age-plugin-yubikey` for YubiKey identities
 - `age-plugin-se` for Secure Enclave identities
