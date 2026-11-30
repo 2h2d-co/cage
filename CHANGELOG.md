@@ -6,8 +6,6 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) st
 
 ## [Unreleased]
 
-## [0.0.14] - 2026-11-30
-
 ### Fixed
 
 - Release binaries declare macOS 13 Ventura as their minimum version. The CGO build used to take the

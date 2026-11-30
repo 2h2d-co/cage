@@ -55,6 +55,15 @@ CGO_ENABLED=1 MACOSX_DEPLOYMENT_TARGET=13.0 GOFLAGS=-mod=readonly "$go_bin" buil
 	-o "$stage/cage" \
 	.
 
+minimum_macos=$(otool -l "$stage/cage" | awk '
+	$1 == "cmd" { build_version = $2 == "LC_BUILD_VERSION" }
+	build_version && $1 == "minos" { print $2; exit }
+')
+if [[ $minimum_macos != 13.0 ]]; then
+	echo "cage must declare macOS 13.0 as its minimum version, not ${minimum_macos:-none}" >&2
+	exit 1
+fi
+
 install -m 0644 LICENSE "$stage/LICENSE"
 install -m 0644 README.md "$stage/README.md"
 install -m 0644 docs/man/cage.1 "$stage/docs/man/cage.1"
