@@ -6,6 +6,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) st
 
 ## [Unreleased]
 
+## [0.0.17] - 2026-12-10
+
 ### Changed
 
 - `cage identity basic create` generates a post-quantum hybrid identity. age 1.4.0 deprecates
