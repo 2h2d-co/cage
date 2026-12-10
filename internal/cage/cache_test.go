@@ -365,7 +365,7 @@ func cacheTestApp(value string, providerCalls *int) *App {
 			*providerCalls = *providerCalls + 1
 			return []byte("token"), nil
 		},
-		newOnePasswordEnvironments: func(context.Context, []byte, string) (onepassword.EnvironmentsAPI, error) {
+		newOnePasswordEnvironments: func(context.Context, []byte, string) (environmentVariablesAPI, error) {
 			return api, nil
 		},
 	}

@@ -18,7 +18,13 @@ import (
 
 type providerTokenDecryptor func(*Config, string) ([]byte, error)
 
-type onePasswordEnvironmentsFactory func(context.Context, []byte, string) (onepassword.EnvironmentsAPI, error)
+// environmentVariablesAPI is the part of the 1Password Environments API that cage calls. Declaring
+// it here keeps SDK releases that add Environments methods from breaking cage's client and fakes.
+type environmentVariablesAPI interface {
+	GetVariables(ctx context.Context, environmentID string) (onepassword.GetVariablesResponse, error)
+}
+
+type onePasswordEnvironmentsFactory func(context.Context, []byte, string) (environmentVariablesAPI, error)
 
 type cacheMode int
 
@@ -179,7 +185,7 @@ func (a *App) resolveVariables(ctx context.Context, cfg *Config, selection Selec
 		newEnvironments = newOnePasswordEnvironments
 	}
 
-	clients := map[string]onepassword.EnvironmentsAPI{}
+	clients := map[string]environmentVariablesAPI{}
 	for _, index := range fetchIndexes {
 		environmentName := ordered[index]
 		environment := cfg.Environments[environmentName]
@@ -207,7 +213,7 @@ func (a *App) resolveVariables(ctx context.Context, cfg *Config, selection Selec
 		a.verbosef("loading environment %s", environmentName)
 
 		wg.Add(1)
-		go func(index int, name, uuid string, client onepassword.EnvironmentsAPI) {
+		go func(index int, name, uuid string, client environmentVariablesAPI) {
 			defer wg.Done()
 			response, err := client.GetVariables(ctx, uuid)
 			if err != nil {
@@ -263,7 +269,7 @@ func (c *onePasswordEnvironmentClient) GetVariables(ctx context.Context, environ
 	return response, err
 }
 
-func newOnePasswordEnvironments(ctx context.Context, token []byte, version string) (onepassword.EnvironmentsAPI, error) {
+func newOnePasswordEnvironments(ctx context.Context, token []byte, version string) (environmentVariablesAPI, error) {
 	// The 1Password SDK currently requires a string token and retains it in its client config.
 	// This is the unavoidable SDK boundary; the caller still zeros the Cage-owned []byte token.
 	tokenString := string(token)

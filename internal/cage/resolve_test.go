@@ -41,7 +41,7 @@ func TestResolveVariablesReusesProviderClient(t *testing.T) {
 			}
 			return []byte("token-project"), nil
 		},
-		newOnePasswordEnvironments: func(_ context.Context, token []byte, _ string) (onepassword.EnvironmentsAPI, error) {
+		newOnePasswordEnvironments: func(_ context.Context, token []byte, _ string) (environmentVariablesAPI, error) {
 			factoryCalls++
 			if string(token) != "token-project" {
 				return nil, fmt.Errorf("unexpected token %q", string(token))
@@ -82,7 +82,7 @@ func TestResolveVariablesZeroesProviderTokenAfterClientInitialization(t *testing
 	}}
 	app := &App{
 		decryptProviderToken: func(*Config, string) ([]byte, error) { return token, nil },
-		newOnePasswordEnvironments: func(context.Context, []byte, string) (onepassword.EnvironmentsAPI, error) {
+		newOnePasswordEnvironments: func(context.Context, []byte, string) (environmentVariablesAPI, error) {
 			return api, nil
 		},
 	}
@@ -103,7 +103,7 @@ func TestResolveVariablesZeroesProviderTokenAfterClientInitializationError(t *te
 	token := []byte("token-project")
 	app := &App{
 		decryptProviderToken: func(*Config, string) ([]byte, error) { return token, nil },
-		newOnePasswordEnvironments: func(context.Context, []byte, string) (onepassword.EnvironmentsAPI, error) {
+		newOnePasswordEnvironments: func(context.Context, []byte, string) (environmentVariablesAPI, error) {
 			return nil, errors.New("boom")
 		},
 	}
@@ -152,7 +152,7 @@ func TestResolveVariablesFetchesConcurrentlyAndMergesInSelectionOrder(t *testing
 	}
 	app := &App{
 		decryptProviderToken: func(_ *Config, _ string) ([]byte, error) { return []byte("token"), nil },
-		newOnePasswordEnvironments: func(context.Context, []byte, string) (onepassword.EnvironmentsAPI, error) {
+		newOnePasswordEnvironments: func(context.Context, []byte, string) (environmentVariablesAPI, error) {
 			return api, nil
 		},
 	}
@@ -179,7 +179,7 @@ func TestResolveVariablesRejectsInvalidVariableName(t *testing.T) {
 	}}
 	app := &App{
 		decryptProviderToken: func(_ *Config, _ string) ([]byte, error) { return []byte("token"), nil },
-		newOnePasswordEnvironments: func(context.Context, []byte, string) (onepassword.EnvironmentsAPI, error) {
+		newOnePasswordEnvironments: func(context.Context, []byte, string) (environmentVariablesAPI, error) {
 			return api, nil
 		},
 	}
