@@ -70,7 +70,7 @@ Resolution rules for `get`/`exec`:
 
 ## Identity/provider/environment/profile command behavior
 
-- `cage identity basic create NAME` generates a native age identity and updates `[identities]`.
+- `cage identity basic create NAME` generates a post-quantum native age identity and updates `[identities]`.
 - `cage identity yubikey create NAME` calls `age-plugin-yubikey` and updates `[identities]`.
 - `cage identity se create NAME` calls `age-plugin-se` and updates `[identities]`.
 - `cage provider 1p create NAME --identity IDENTITY` reads a token securely or from stdin, encrypts to only that identity, and updates `[providers]`.

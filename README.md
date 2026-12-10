@@ -128,7 +128,6 @@ Created identity names must use only letters, numbers, `_`, and `-`. Created fil
 ```sh
 cage identity list
 cage identity basic create local
-cage identity basic create local-pq --pq
 cage identity basic list
 cage identity basic delete local
 
@@ -142,7 +141,7 @@ cage identity se list
 cage identity se delete work2
 ```
 
-Basic identities are native age X25519 identities by default; pass `--pq` to generate a native post-quantum age identity.
+Basic identities are native post-quantum age identities (`age1pq1` recipients). Identity files with a legacy X25519 key keep working: cage derives their recipient from the key itself. age 1.4.0 warns that X25519 keys are not post-quantum, so create a new basic identity and recreate providers and caches with it. A legacy P-256 `age1tag1` recipient from `--recipient-type tag` without `--pq` needs an `age-plugin-tag` plugin on `PATH` to encrypt.
 YubiKey options include `--serial`, `--slot`, `--pin-policy`, `--touch-policy`, and `--force-slot`.
 Secure Enclave options include `--access-control`, `--recipient-type`, and `--pq`; `--access-control` defaults to `any-biometry`.
 

@@ -73,7 +73,7 @@ func parseAgeIdentity(line string) (age.Identity, error) {
 }
 
 func recipientFromIdentityFilePublicComment(identityFile string) (age.Recipient, error) {
-	recipients, err := readIdentityFilePublicRecipients(identityFile)
+	recipients, err := readIdentityFileRecipients(identityFile)
 	if err != nil {
 		return nil, err
 	}
@@ -83,14 +83,28 @@ func recipientFromIdentityFilePublicComment(identityFile string) (age.Recipient,
 	if len(recipients) != 1 {
 		return nil, fmt.Errorf("identity file %s contains %d public recipient comments; provider encryption expects exactly one", identityFile, len(recipients))
 	}
-	recipient, err := parseAgeRecipient(recipients[0])
-	if err != nil {
-		return nil, fmt.Errorf("parse public recipient in identity file %s: %w", identityFile, err)
-	}
-	return recipient, nil
+	return recipients[0].recipient, nil
+}
+
+// identityFileRecipient is a recipient that an identity file's comments name.
+type identityFileRecipient struct {
+	encoding  string
+	recipient age.Recipient
 }
 
 func readIdentityFilePublicRecipients(path string) ([]string, error) {
+	recipients, err := readIdentityFileRecipients(path)
+	if err != nil {
+		return nil, err
+	}
+	encodings := make([]string, 0, len(recipients))
+	for _, recipient := range recipients {
+		encodings = append(encodings, recipient.encoding)
+	}
+	return encodings, nil
+}
+
+func readIdentityFileRecipients(path string) ([]identityFileRecipient, error) {
 	if err := ensurePrivateFile(path, "identity file"); err != nil {
 		return nil, err
 	}
@@ -99,12 +113,17 @@ func readIdentityFilePublicRecipients(path string) ([]string, error) {
 		return nil, fmt.Errorf("read identity file %s: %w", path, err)
 	}
 	defer zeroBytes(data)
-	return publicRecipientsInIdentityData(data), nil
+	return identityFileRecipientsInData(data), nil
 }
 
-func publicRecipientsInIdentityData(data []byte) []string {
+// identityFileRecipientsInData returns the recipients that an identity file's comments name,
+// in order and without duplicates. age 1.4.0 deprecates parsing legacy X25519 public keys, so
+// a legacy X25519 recipient counts only when the file also holds its identity, and cage uses
+// the recipient that identity derives.
+func identityFileRecipientsInData(data []byte) []identityFileRecipient {
+	legacy := legacyX25519Recipients(data)
 	seen := map[string]bool{}
-	recipients := []string{}
+	recipients := []identityFileRecipient{}
 	remaining := data
 	for len(remaining) > 0 {
 		line := remaining
@@ -124,24 +143,57 @@ func publicRecipientsInIdentityData(data []byte) []string {
 			if recipient == "" || seen[recipient] {
 				continue
 			}
-			if _, err := parseAgeRecipient(recipient); err != nil {
-				continue
+			parsed, ok := legacy[recipient]
+			if !ok {
+				var err error
+				if parsed, err = parseAgeRecipient(recipient); err != nil {
+					continue
+				}
 			}
 			seen[recipient] = true
-			recipients = append(recipients, recipient)
+			recipients = append(recipients, identityFileRecipient{encoding: recipient, recipient: parsed})
 		}
 	}
 	return recipients
 }
 
+// legacyX25519Recipients maps the public key of each X25519 identity in an identity file to
+// the recipient that the identity derives.
+func legacyX25519Recipients(data []byte) map[string]age.Recipient {
+	recipients := map[string]age.Recipient{}
+	for line := range bytes.Lines(data) {
+		line = bytes.TrimSpace(line)
+		if !bytes.HasPrefix(line, []byte("AGE-SECRET-KEY-1")) {
+			continue
+		}
+		// The age identity parser accepts strings. Cage zeroes the source file buffer, but
+		// cannot explicitly clear this string copy.
+		identity, err := age.ParseX25519Identity(string(line))
+		if err != nil {
+			continue
+		}
+		recipient := identity.Recipient()
+		recipients[recipient.String()] = recipient
+	}
+	return recipients
+}
+
+// parseAgeRecipient parses post-quantum native and tagged recipients and plugin recipients.
+// Legacy P-256 tagged recipients (age1tag1) parse as plugin recipients, which need an
+// age-plugin-tag plugin to encrypt.
 func parseAgeRecipient(line string) (age.Recipient, error) {
-	if recipient, err := age.ParseX25519Recipient(line); err == nil {
+	switch {
+	case strings.HasPrefix(line, "age1pq1"):
+		recipient, err := age.ParseHybridRecipient(line)
+		if err != nil {
+			return nil, err
+		}
 		return recipient, nil
-	}
-	if recipient, err := age.ParseHybridRecipient(line); err == nil {
-		return recipient, nil
-	}
-	if recipient, err := tag.ParseRecipient(line); err == nil {
+	case strings.HasPrefix(line, "age1tagpq1"):
+		recipient, err := tag.ParseHybridRecipient(line)
+		if err != nil {
+			return nil, err
+		}
 		return recipient, nil
 	}
 	recipient, err := plugin.NewRecipient(line, newPluginUI())
@@ -245,7 +297,7 @@ func pluginInstallHint(name string) string {
 	case "se":
 		return "Install hint: brew install age-plugin-se"
 	case "tag":
-		return "Install hint: install age >= 1.3 or the age-plugin-tag-compatible plugin required by the recipient"
+		return "age1tag1 recipients are not post-quantum, and cage encrypts to them only through an age-plugin-tag plugin on PATH. Create the identity with --pq to get an age1tagpq1 recipient"
 	default:
 		return fmt.Sprintf("Install hint: install age-plugin-%s and make it available on PATH", name)
 	}

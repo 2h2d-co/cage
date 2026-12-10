@@ -6,6 +6,23 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) st
 
 ## [Unreleased]
 
+### Changed
+
+- `cage identity basic create` generates a post-quantum hybrid identity. age 1.4.0 deprecates
+  generating X25519 identities because they are not post-quantum.
+- Update filippo.io/age to 1.4.0. Encrypting to `age1tagpq1` recipients writes the new
+  `mlkem768p256tagv2` stanza, which needs age-plugin-yubikey 0.6.0 or age-plugin-se 0.3.0 to
+  decrypt. Encrypting to an existing X25519 identity still works: cage takes
+  the recipient from the identity in the same file instead of parsing its public key comment.
+
+### Removed
+
+- X25519 basic identity creation, and the `--pq` flag of `cage identity basic create`, whose
+  post-quantum identity is now the only kind.
+- Native encryption to legacy P-256 `age1tag1` recipients, which age 1.4.0 deprecates. They now
+  encrypt only through an `age-plugin-tag` plugin on `PATH`. Create Secure Enclave and YubiKey
+  identities with post-quantum `age1tagpq1` recipients instead.
+
 ## [0.0.16] - 2026-12-10
 
 ### Security

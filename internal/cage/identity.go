@@ -61,13 +61,12 @@ func (a *App) newBasicIdentityCommand() *cobra.Command {
 }
 
 func (a *App) newBasicCreateCommand() *cobra.Command {
-	var pq bool
 	var yes bool
 
 	cmd := &cobra.Command{
 		Use:   "create NAME",
 		Short: "Create a basic age identity",
-		Long:  "Create a native age identity, write NAME.identity with mode 0600, and update [identities] in config.toml.",
+		Long:  "Create a post-quantum native age identity, write NAME.identity with mode 0600, and update [identities] in config.toml.",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			if err := requireMacOS(); err != nil {
@@ -87,23 +86,14 @@ func (a *App) newBasicCreateCommand() *cobra.Command {
 				return err
 			}
 
-			var recipient string
-			var secret string
-			if pq {
-				identity, err := age.GenerateHybridIdentity()
-				if err != nil {
-					return err
-				}
-				recipient = identity.Recipient().String()
-				secret = identity.String()
-			} else {
-				identity, err := age.GenerateX25519Identity()
-				if err != nil {
-					return err
-				}
-				recipient = identity.Recipient().String()
-				secret = identity.String()
+			// age 1.4.0 deprecates generating X25519 identities, which are not
+			// post-quantum, so basic identities are always hybrid.
+			identity, err := age.GenerateHybridIdentity()
+			if err != nil {
+				return err
 			}
+			recipient := identity.Recipient().String()
+			secret := identity.String()
 
 			// The age API exposes generated secret identities as strings. Cage cannot
 			// explicitly zero those string copies, but it zeroes the owned byte buffer
@@ -127,7 +117,6 @@ func (a *App) newBasicCreateCommand() *cobra.Command {
 			return err
 		},
 	}
-	cmd.Flags().BoolVar(&pq, "pq", false, "generate a post-quantum native age identity")
 	cmd.Flags().BoolVarP(&yes, "yes", "y", false, "answer yes to overwrite confirmations")
 	return cmd
 }

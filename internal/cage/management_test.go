@@ -192,7 +192,7 @@ func TestManagementListAndInspectCommandsReportMetadata(t *testing.T) {
 	if err := cfg.Write(); err != nil {
 		t.Fatal(err)
 	}
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateHybridIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -285,4 +285,42 @@ func executeCageError(t *testing.T, configPath string, args ...string) error {
 	cmd := NewRootCommand("test")
 	cmd.SetArgs(append([]string{"--config", configPath}, args...))
 	return cmd.Execute()
+}
+
+func TestBasicIdentityCreateGeneratesPostQuantumIdentity(t *testing.T) {
+	if runtime.GOOS != "darwin" {
+		t.Skip("cage commands are macOS-only")
+	}
+
+	path := filepath.Join(privateTempDir(t), "config.toml")
+	if err := emptyConfig(path).Write(); err != nil {
+		t.Fatal(err)
+	}
+	executeCage(t, path, "identity", "basic", "create", "local")
+
+	cfg, err := LoadConfig(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := cfg.Identities["local"], (IdentityConfig{Type: IdentityTypeBasic, File: "local.identity"}); got != want {
+		t.Fatalf("identity config = %#v, want %#v", got, want)
+	}
+	identities, err := readAgeIdentities(cfg.ResolveFile("local.identity"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(identities) != 1 {
+		t.Fatalf("identity count = %d, want 1", len(identities))
+	}
+	identity, ok := identities[0].(*age.HybridIdentity)
+	if !ok {
+		t.Fatalf("identity type = %T, want *age.HybridIdentity", identities[0])
+	}
+	recipients, err := readIdentityFilePublicRecipients(cfg.ResolveFile("local.identity"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := identity.Recipient().String(); !slices.Equal(recipients, []string{want}) {
+		t.Fatalf("recipients = %q, want [%q]", recipients, want)
+	}
 }
