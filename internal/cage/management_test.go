@@ -77,6 +77,10 @@ func TestEnvironmentAndProfileCommandsManageConfig(t *testing.T) {
 }
 
 func TestEnvironmentCreateCommandConfiguresEncryptedCache(t *testing.T) {
+	if runtime.GOOS != "darwin" {
+		t.Skip("cage commands are macOS-only")
+	}
+
 	path := filepath.Join(privateTempDir(t), "config.toml")
 	cfg := emptyConfig(path)
 	cfg.Identities["local"] = IdentityConfig{Type: IdentityTypeBasic, File: "local.identity"}

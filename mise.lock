@@ -7,6 +7,18 @@ version = "1.4.0"
 backend = "aqua:FiloSottile/age"
 specifiers = ["1.4.0"]
 
+[tools.age."platforms.linux-arm64"]
+checksum = "sha256:2d6f8a8c3eb30f365103993601a71fce71e57eeccf6a4c43c42192f899eab436"
+url = "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/FiloSottile/age/releases/assets/817765393"
+provenance = "github-attestations"
+
+[tools.age."platforms.linux-x64"]
+checksum = "sha256:63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd"
+url = "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/FiloSottile/age/releases/assets/817765289"
+provenance = "github-attestations"
+
 [tools.age."platforms.macos-arm64"]
 checksum = "sha256:4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876"
 url = "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz"
@@ -17,6 +29,18 @@ provenance = "github-attestations"
 version = "0.6.0"
 backend = "github:str4d/age-plugin-yubikey"
 specifiers = ["0.6.0"]
+
+[tools.age-plugin-yubikey."platforms.linux-arm64"]
+checksum = "sha256:893d6faac66113ece23fc6e491baf3b74d72eb7cd8dc0e98493e800570d7bd28"
+url = "https://github.com/str4d/age-plugin-yubikey/releases/download/v0.6.0/age-plugin-yubikey-v0.6.0-arm64-linux.tar.gz"
+url_api = "https://api.github.com/repos/str4d/age-plugin-yubikey/releases/assets/825554141"
+provenance = "github-attestations"
+
+[tools.age-plugin-yubikey."platforms.linux-x64"]
+checksum = "sha256:dfe9977e0f66933860b744f1ba5b486fa25bb169805a9cfd00897164e5673656"
+url = "https://github.com/str4d/age-plugin-yubikey/releases/download/v0.6.0/age-plugin-yubikey-v0.6.0-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/str4d/age-plugin-yubikey/releases/assets/825554501"
+provenance = "github-attestations"
 
 [tools.age-plugin-yubikey."platforms.macos-arm64"]
 checksum = "sha256:263b4e0275d7b43eca1d5f799f2fcb9e46a0f6c91370b3c916d24c25fdda044e"
@@ -29,6 +53,18 @@ version = "1.10.1"
 backend = "aqua:betterleaks/betterleaks"
 specifiers = ["1.10.1"]
 
+[tools.betterleaks."platforms.linux-arm64"]
+checksum = "sha256:62a63199f9f61a6b5e5a6f58f048493db20fbc8c770014f4d903a4d97886e1bf"
+url = "https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/betterleaks/betterleaks/releases/assets/740237676"
+provenance = "cosign"
+
+[tools.betterleaks."platforms.linux-x64"]
+checksum = "sha256:c174b42d7aa60caf58c0c3e555c0e4bed01fe6b0d99a412bce777b5af4ce913e"
+url = "https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/betterleaks/betterleaks/releases/assets/740237681"
+provenance = "cosign"
+
 [tools.betterleaks."platforms.macos-arm64"]
 checksum = "sha256:ca91eb3b006f15478411f235b5e2712fb15cea74f6701ebadc2364efe0af1403"
 url = "https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_darwin_arm64.tar.gz"
@@ -40,6 +76,18 @@ version = "7.0.0"
 backend = "aqua:cocogitto/cocogitto"
 specifiers = ["7.0.0"]
 
+[tools.cocogitto."platforms.linux-arm64"]
+checksum = "sha256:379949f50c4f8245ef9532913e83f351c048b55e40ebd52ed8a850642c07a753"
+checksum_source = "mise-versions"
+url = "https://github.com/cocogitto/cocogitto/releases/download/7.0.0/cocogitto-7.0.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/cocogitto/cocogitto/releases/assets/366659384"
+
+[tools.cocogitto."platforms.linux-x64"]
+checksum = "sha256:e03938ff2c4c86d71c00c0f3284dbbe95c5ca76fe34a51f33e945c23010d59bb"
+checksum_source = "mise-versions"
+url = "https://github.com/cocogitto/cocogitto/releases/download/7.0.0/cocogitto-7.0.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/cocogitto/cocogitto/releases/assets/366659350"
+
 [tools.cocogitto."platforms.macos-arm64"]
 checksum = "sha256:429303b6d68c6461aa221ab4de82b26d0bbcdee7127947ea9c7c411ab9bc574c"
 url = "https://github.com/cocogitto/cocogitto/releases/download/7.0.0/cocogitto-7.0.0-aarch64-apple-darwin.tar.gz"
@@ -49,6 +97,18 @@ url_api = "https://api.github.com/repos/cocogitto/cocogitto/releases/assets/3666
 version = "0.3.0"
 backend = "github:remko/age-plugin-se"
 specifiers = ["0.3.0"]
+
+[tools."github:remko/age-plugin-se"."platforms.linux-arm64"]
+checksum = "sha256:a7ad0540137f38ddce5ed4f5b3b7ee1840ca509411c1cf95f4bede0c969be870"
+checksum_source = "mise-versions"
+url = "https://github.com/remko/age-plugin-se/releases/download/v0.3.0/age-plugin-se-v0.3.0-aarch64-linux.tgz"
+url_api = "https://api.github.com/repos/remko/age-plugin-se/releases/assets/818879811"
+
+[tools."github:remko/age-plugin-se"."platforms.linux-x64"]
+checksum = "sha256:95b32dca4d171f949acfe6dc0004494f35c6b8056623fb53c0099e4ae15b6d49"
+checksum_source = "mise-versions"
+url = "https://github.com/remko/age-plugin-se/releases/download/v0.3.0/age-plugin-se-v0.3.0-x86_64-linux.tgz"
+url_api = "https://api.github.com/repos/remko/age-plugin-se/releases/assets/818880533"
 
 [tools."github:remko/age-plugin-se"."platforms.macos-arm64"]
 checksum = "sha256:c1950c6804d76ba8d7ea28bc935f56dedb6d38c4f99dd57998d3d07027e52df9"
@@ -61,6 +121,14 @@ version = "1.27.5"
 backend = "core:go"
 specifiers = ["1.27.5"]
 
+[tools.go."platforms.linux-arm64"]
+checksum = "sha256:6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb"
+url = "https://dl.google.com/go/go1.27.5.linux-arm64.tar.gz"
+
+[tools.go."platforms.linux-x64"]
+checksum = "sha256:174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+url = "https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz"
+
 [tools.go."platforms.macos-arm64"]
 checksum = "sha256:fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0"
 url = "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz"
@@ -69,6 +137,18 @@ url = "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz"
 version = "2.15.0"
 backend = "aqua:golangci/golangci-lint"
 specifiers = ["2.15.0"]
+
+[tools.golangci-lint."platforms.linux-arm64"]
+checksum = "sha256:b4d8f17068b35ee6060cc2f69a16fb48740d706fbba81661c318649c114a6998"
+url = "https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/golangci/golangci-lint/releases/assets/647132775"
+provenance = "github-attestations"
+
+[tools.golangci-lint."platforms.linux-x64"]
+checksum = "sha256:9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea"
+url = "https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/golangci/golangci-lint/releases/assets/647132535"
+provenance = "github-attestations"
 
 [tools.golangci-lint."platforms.macos-arm64"]
 checksum = "sha256:d1e409481a8ca846c4bc97e781eb5cb1bd5c23353a0b3977a1cbda1b1b6447d5"
@@ -146,6 +226,18 @@ provenance = "github-attestations"
 version = "1.33.1"
 backend = "aqua:zizmorcore/zizmor"
 specifiers = ["1.33.1"]
+
+[tools.zizmor."platforms.linux-arm64"]
+checksum = "sha256:aa487c792a7cbbe86e4f8dccd3b66de33b3b51813c090aaa0842d7ea08a3fc35"
+url = "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/780655950"
+provenance = "github-attestations"
+
+[tools.zizmor."platforms.linux-x64"]
+checksum = "sha256:3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43"
+url = "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/780655958"
+provenance = "github-attestations"
 
 [tools.zizmor."platforms.macos-arm64"]
 checksum = "sha256:68516d45723aac36e9c87c47d56e8418009fcb919c6ceb44514d85b9d0c1c011"
