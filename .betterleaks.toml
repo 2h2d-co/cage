@@ -1,15 +1,14 @@
 title = "cage Betterleaks policy"
-betterleaksMinVersion = "v1.9.0"
+minVersion = "2.0.0"
+
+# Ignore public 1Password schema discriminator literals.
+filter = '''
+(
+  finding.rule_id == "generic-password" &&
+  matchesAny(attributes["path"], [`^internal/cage/config\.go$`]) &&
+  matchesAny(finding.line, [`^\s*(?:ProviderType1Password\s*=\s*"1password"|EnvironmentType1Password\s*=\s*"1password-environment")\s*$`])
+)
+'''
 
 [extend]
 useDefault = true
-
-[[allowlists]]
-description = "Ignore public 1Password schema discriminator literals"
-targetRules = ["generic-password"]
-condition = "AND"
-paths = ["^internal/cage/config\\.go$"]
-regexTarget = "line"
-regexes = [
-  "^\\s*(?:ProviderType1Password\\s*=\\s*\"1password\"|EnvironmentType1Password\\s*=\\s*\"1password-environment\")\\s*$",
-]
